@@ -1,0 +1,16 @@
+{
+  "scene_id": "SC002",
+  "title": "A different kind of magic",
+  "place": "Garden path at twilight",
+  "purpose": "They hear a lost family of rabbits asking for help.",
+  "action": "One bubble glows, revealing how Glimmer can help.",
+  "feeling": "Worry becoming hope",
+  "status": "storyboard_preview_awaiting_review",
+  "character_reference": "characters/jamila-and-glimmer-reference.jpg",
+  "constraints": [
+    "Keep Jamila\u2019s face, deep brown skin, rainbow braids, pink dress and big bow consistent.",
+    "Keep Glimmer tiny and blue; match the reference design.",
+    "Glowing bubbles, no fire.",
+    "Rabbits return to a burrow inside a flower-covered hill."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "scene_id": "SC003",
+  "title": "A glowing way home",
+  "place": "A flower-covered hill at twilight",
+  "purpose": "A trail of glowing bubbles guides the rabbits home.",
+  "action": "The rabbits approach their burrow while Jamila and Glimmer smile.",
+  "feeling": "Relief and pride",
+  "status": "storyboard_preview_awaiting_review",
+  "character_reference": "characters/jamila-and-glimmer-reference.jpg",
+  "constraints": [
+    "Keep Jamila\u2019s face, deep brown skin, rainbow braids, pink dress and big bow consistent.",
+    "Keep Glimmer tiny and blue; match the reference design.",
+    "Glowing bubbles, no fire.",
+    "Rabbits return to a burrow inside a flower-covered hill."
+  ]
+}

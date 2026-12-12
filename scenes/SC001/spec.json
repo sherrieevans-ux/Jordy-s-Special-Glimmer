@@ -1,0 +1,16 @@
+{
+  "scene_id": "SC001",
+  "title": "A surprising hello",
+  "place": "Palace garden at early evening",
+  "purpose": "Jamila meets Glimmer and discovers she understands him.",
+  "action": "Glimmer speaks and blows bubbles instead of fire.",
+  "feeling": "Surprise and curiosity",
+  "status": "storyboard_preview_awaiting_review",
+  "character_reference": "characters/jamila-and-glimmer-reference.jpg",
+  "constraints": [
+    "Keep Jamila\u2019s face, deep brown skin, rainbow braids, pink dress and big bow consistent.",
+    "Keep Glimmer tiny and blue; match the reference design.",
+    "Glowing bubbles, no fire.",
+    "Rabbits return to a burrow inside a flower-covered hill."
+  ]
+}
