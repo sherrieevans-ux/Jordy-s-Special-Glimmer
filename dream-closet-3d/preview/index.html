@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dream Closet — Master Doll Preview</title>
+<style>body{margin:0;font-family:system-ui;background:#fff0f6}canvas{display:block;width:100vw;height:78vh}button{margin:4px;padding:12px 16px;border-radius:999px;border:0;background:#d63384;color:#fff;font-size:16px}#msg{padding:10px}</style>
+<div id="msg">Loading assets/master-doll.glb … if missing, create/export it per docs/MASTER-DOLL-FINDINGS.md</div>
+<div id="btns"></div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';
+const s=new THREE.Scene();s.background=new THREE.Color(0xfff0f6);
+const c=new THREE.PerspectiveCamera(40,innerWidth/(innerHeight*.78),.1,100);c.position.set(0,1.2,3.2);
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight*.78);document.body.prepend(r.domElement);
+s.add(new THREE.HemisphereLight(0xffffff,0xffc0d9,2.2));
+let mixer,actions={},model;
+new GLTFLoader().load('../assets/master-doll.glb',g=>{model=g.scene;s.add(model);mixer=new THREE.AnimationMixer(model);
+ g.animations.forEach(a=>{actions[a.name.toLowerCase()]=mixer.clipAction(a);
+  const b=document.createElement('button');b.textContent=a.name;b.onclick=()=>play(a.name.toLowerCase());btns.append(b)});
+ msg.textContent='Clips: '+g.animations.map(a=>a.name).join(', ');play(Object.keys(actions)[0]);
+},undefined,e=>msg.textContent='No master-doll.glb yet — see docs. '+e.message);
+function play(n){Object.values(actions).forEach(a=>a.stop());actions[n]?.reset().play()}
+// Skin tint demo: window.setSkin('#5b3418') tints materials named Body/Skin only
+window.setSkin=h=>model?.traverse(o=>{if(o.isMesh&&/body|skin/i.test(o.name))o.material.color.set(h)});
+const clock=new THREE.Clock();(function loop(){requestAnimationFrame(loop);mixer?.update(clock.getDelta());r.render(s,c)})();
+</script>
