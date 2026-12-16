@@ -1,23 +1,37 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dream Closet — Master Doll Preview</title>
-<style>body{margin:0;font-family:system-ui;background:#fff0f6}canvas{display:block;width:100vw;height:78vh}button{margin:4px;padding:12px 16px;border-radius:999px;border:0;background:#d63384;color:#fff;font-size:16px}#msg{padding:10px}</style>
-<div id="msg">Loading assets/master-doll.glb … if missing, create/export it per docs/MASTER-DOLL-FINDINGS.md</div>
-<div id="btns"></div>
+<title>Jordy's Dream Closet — Master Doll Preview</title>
+<style>body{margin:0;font-family:system-ui;background:#fff0f6;color:#6b1040}canvas{display:block;width:100vw;height:66vh;touch-action:none}button{margin:4px;padding:12px 16px;border-radius:999px;border:0;background:#d63384;color:#fff;font-size:16px}label{display:inline-block;margin:6px;font-weight:600}#msg{padding:10px;font-weight:700}</style>
+<div id="msg">Loading master doll…</div><div id="btns"></div>
+<div>
+<label>Skin <input type="color" id="skin" value="#5b3418"></label>
+<label>Hair <input type="color" id="hair" value="#171114"></label>
+<label>Gown <input type="color" id="gown" value="#c2185b"></label>
+<label>Shoes <input type="color" id="shoes" value="#e91e63"></label>
+<button id="bow">Bow on/off</button><button id="crown">Crown on/off</button>
+</div>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';
 const s=new THREE.Scene();s.background=new THREE.Color(0xfff0f6);
-const c=new THREE.PerspectiveCamera(40,innerWidth/(innerHeight*.78),.1,100);c.position.set(0,1.2,3.2);
-const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight*.78);document.body.prepend(r.domElement);
-s.add(new THREE.HemisphereLight(0xffffff,0xffc0d9,2.2));
+const c=new THREE.PerspectiveCamera(38,innerWidth/(innerHeight*.66),.1,100);c.position.set(0,1.05,3.4);c.lookAt(0,.85,0);
+const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(innerWidth,innerHeight*.66);document.body.prepend(r.domElement);
+s.add(new THREE.HemisphereLight(0xffffff,0xffc0d9,2.4));
+const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(2,4,3);s.add(sun);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(1.4,48),new THREE.MeshStandardMaterial({color:0xffd6e8}));floor.rotation.x=-Math.PI/2;s.add(floor);
 let mixer,actions={},model;
 new GLTFLoader().load('../assets/master-doll.glb',g=>{model=g.scene;s.add(model);mixer=new THREE.AnimationMixer(model);
- g.animations.forEach(a=>{actions[a.name.toLowerCase()]=mixer.clipAction(a);
-  const b=document.createElement('button');b.textContent=a.name;b.onclick=()=>play(a.name.toLowerCase());btns.append(b)});
- msg.textContent='Clips: '+g.animations.map(a=>a.name).join(', ');play(Object.keys(actions)[0]);
-},undefined,e=>msg.textContent='No master-doll.glb yet — see docs. '+e.message);
-function play(n){Object.values(actions).forEach(a=>a.stop());actions[n]?.reset().play()}
-// Skin tint demo: window.setSkin('#5b3418') tints materials named Body/Skin only
-window.setSkin=h=>model?.traverse(o=>{if(o.isMesh&&/body|skin/i.test(o.name))o.material.color.set(h)});
+ g.animations.forEach(a=>{actions[a.name]=mixer.clipAction(a);const b=document.createElement('button');b.textContent=a.name;b.onclick=()=>play(a.name);btns.append(b)});
+ msg.textContent='Master doll loaded — tap Walk, Dance, Wiggle, Jump or Twirl. Drag to turn her.';play('Idle');
+},undefined,e=>msg.textContent='Could not load master-doll.glb: '+e.message);
+function play(n){Object.values(actions).forEach(a=>a.stop());const a=actions[n];if(a){a.reset();a.setLoop(THREE.LoopRepeat);a.play()}}
+function tint(meshName,matMatch,color){model?.traverse(o=>{if(o.isMesh&&o.name===meshName){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(matMatch.test(m.name))m.color.set(color)})}})}
+skin.oninput=e=>tint('Body_Skin',/Skin/i,e.target.value);
+hair.oninput=e=>tint('Hair_Curls',/Hair_Black/i,e.target.value);
+gown.oninput=e=>tint('Gown_Fuchsia',/Gown_Fuchsia/i,e.target.value);
+shoes.oninput=e=>tint('Shoes_Pink',/Shoes/i,e.target.value);
+bow.onclick=()=>model?.traverse(o=>{if(o.name==='Accessory_Bow')o.visible=!o.visible});
+crown.onclick=()=>model?.traverse(o=>{if(o.name==='Accessory_Crown')o.visible=!o.visible});
+let drag=false,x=0;r.domElement.onpointerdown=e=>{drag=true;x=e.clientX};addEventListener('pointerup',()=>drag=false);
+addEventListener('pointermove',e=>{if(drag&&model){model.rotation.y+=(e.clientX-x)*.01;x=e.clientX}});
 const clock=new THREE.Clock();(function loop(){requestAnimationFrame(loop);mixer?.update(clock.getDelta());r.render(s,c)})();
 </script>
