@@ -1,0 +1,24 @@
+name = "jordy-root-site"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+workers_dev = false
+
+[[routes]]
+pattern = "526365.xyz/sweet-adventure"
+zone_name = "526365.xyz"
+
+[[routes]]
+pattern = "526365.xyz/sweet-adventure/*"
+zone_name = "526365.xyz"
+
+[[routes]]
+pattern = "526365.xyz/sweetie-land"
+zone_name = "526365.xyz"
+
+[[routes]]
+pattern = "526365.xyz/sweetie-land/*"
+zone_name = "526365.xyz"
+
+[[routes]]
+pattern = "526365.xyz/*"
+zone_name = "526365.xyz"
